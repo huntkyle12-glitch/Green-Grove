@@ -1,0 +1,2817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Green Grove — Cultivate Your Future</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-deep: #060c12;
+    --bg-mid: #0b1520;
+    --bg-card: #111e2e;
+    --bg-hover: #162435;
+    --jade: #34e07a;
+    --jade-dim: #1a7a42;
+    --jade-glow: rgba(52,224,122,0.15);
+    --amber: #f5a623;
+    --amber-dim: #8a5d10;
+    --amber-glow: rgba(245,166,35,0.15);
+    --violet: #a78bfa;
+    --violet-dim: #5b3fa6;
+    --violet-glow: rgba(167,139,250,0.15);
+    --coral: #ff7c6e;
+    --sky: #38bdf8;
+    --cream: #e8dfc8;
+    --text-primary: #e8dfc8;
+    --text-muted: #7a8fa8;
+    --text-faint: #3d5068;
+    --border: rgba(255,255,255,0.07);
+    --border-accent: rgba(52,224,122,0.3);
+    --radius: 14px;
+    --radius-sm: 8px;
+  }
+
+  html, body {
+    overflow-x: hidden;
+    max-width: 100vw;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg-deep);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Stars background */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 15% 20%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 60% 35%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 80% 10%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 40% 70%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 90% 55%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 25% 85%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 70% 80%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 5% 50%, rgba(255,255,255,0.3) 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .app {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    grid-template-rows: auto 1fr;
+    min-height: 100vh;
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+    max-width: 100vw;
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    grid-row: 1 / -1;
+    background: var(--bg-mid);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    padding: 28px 16px 24px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 36px;
+    padding: 0 6px;
+  }
+
+  .logo-icon {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, var(--jade-dim), var(--jade));
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    box-shadow: 0 0 16px rgba(52,224,122,0.3);
+  }
+
+  .logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: var(--cream);
+  }
+
+  .player-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 28px;
+    text-align: center;
+  }
+
+  .player-avatar {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #1a3a2a, #2a5a3a);
+    border: 2px solid var(--jade-dim);
+    margin: 0 auto 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px;
+    box-shadow: 0 0 20px rgba(52,224,122,0.2);
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+  .player-avatar:hover { transform: scale(1.05); }
+
+  .player-name {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--cream);
+    margin-bottom: 2px;
+  }
+
+  .player-title {
+    font-size: 11px;
+    color: var(--jade);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .xp-bar-wrap {
+    background: var(--bg-deep);
+    border-radius: 99px;
+    height: 6px;
+    overflow: hidden;
+    margin-bottom: 4px;
+  }
+
+  .xp-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--jade-dim), var(--jade));
+    border-radius: 99px;
+    transition: width 0.6s ease;
+    box-shadow: 0 0 8px rgba(52,224,122,0.4);
+  }
+
+  .xp-label {
+    font-size: 10px;
+    color: var(--text-muted);
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .streak-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(245,166,35,0.15);
+    border: 1px solid rgba(245,166,35,0.3);
+    border-radius: 99px;
+    padding: 3px 8px;
+    font-size: 11px;
+    color: var(--amber);
+    margin-top: 8px;
+  }
+
+  nav {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .nav-section {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    padding: 8px 10px 4px;
+    margin-top: 8px;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.18s;
+    color: var(--text-muted);
+    font-size: 14px;
+    font-weight: 500;
+    border: 1px solid transparent;
+  }
+
+  .nav-item:hover {
+    background: var(--bg-hover);
+    color: var(--cream);
+  }
+
+  .nav-item.active {
+    background: var(--jade-glow);
+    border-color: var(--border-accent);
+    color: var(--jade);
+  }
+
+  .nav-icon { font-size: 18px; width: 20px; text-align: center; }
+
+  .nav-badge {
+    margin-left: auto;
+    background: var(--jade);
+    color: #060c12;
+    border-radius: 99px;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 1px 6px;
+    min-width: 18px;
+    text-align: center;
+  }
+
+  .sidebar-footer {
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    color: var(--text-faint);
+    text-align: center;
+  }
+
+  /* ── MAIN ── */
+  /* ── MAIN ── */
+  .main {
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 32px 36px;
+    max-height: 100vh;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .page { display: none; animation: fadeIn 0.3s ease; overflow: hidden; max-width: 100%; }
+  .page.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .page-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+
+  .page-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--cream);
+    line-height: 1.1;
+  }
+
+  .page-subtitle {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+  }
+
+  .card-title {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+
+  /* ── GRID ── */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+
+  /* ── STAT CARDS ── */
+  .stat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+
+  .stat-value {
+    font-size: 28px;
+    font-weight: 600;
+    font-family: 'DM Mono', monospace;
+    color: var(--cream);
+    line-height: 1;
+  }
+
+  .stat-sub {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+
+  .stat-accent { color: var(--jade); }
+  .stat-amber { color: var(--amber); }
+  .stat-violet { color: var(--violet); }
+  .stat-coral { color: var(--coral); }
+
+  /* ── FOREST VISUAL ── */
+  .forest-wrap {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .forest-container {
+    background: linear-gradient(180deg, #060e14 0%, #071a0e 60%, #060e14 100%);
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+  }
+  .forest-container::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 90%, rgba(52,224,122,0.08) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .forest-svg { display: block; width: 100%; height: auto; position: relative; z-index: 1; }
+
+  /* ── TASKS ── */
+  .task-group { margin-bottom: 24px; }
+
+  .task-group-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .category-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+  }
+
+  .task-group-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--cream);
+  }
+
+  .task-group-count {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-left: auto;
+  }
+
+  .task-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: all 0.18s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .task-item::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    border-radius: 99px;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .task-item:hover {
+    background: var(--bg-hover);
+    border-color: rgba(255,255,255,0.1);
+  }
+
+  .task-item.completed {
+    opacity: 0.5;
+  }
+
+  .task-item.completed::before { opacity: 1; background: var(--jade); }
+
+  .task-checkbox {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    border: 2px solid var(--text-faint);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.2s;
+    font-size: 12px;
+  }
+
+  .task-item.completed .task-checkbox {
+    background: var(--jade);
+    border-color: var(--jade);
+    color: #060c12;
+  }
+
+  .task-content { flex: 1; }
+
+  .task-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--cream);
+    margin-bottom: 2px;
+  }
+
+  .task-item.completed .task-name {
+    text-decoration: line-through;
+    color: var(--text-muted);
+  }
+
+  .task-meta {
+    font-size: 11px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .task-link {
+    color: var(--violet);
+    font-size: 10px;
+    padding: 2px 6px;
+    background: var(--violet-glow);
+    border-radius: 99px;
+  }
+
+  .task-xp {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--amber);
+    font-family: 'DM Mono', monospace;
+    flex-shrink: 0;
+  }
+
+  .task-qty-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 6px;
+  }
+
+  .task-qty-input {
+    background: var(--bg-deep);
+    border: 1px solid var(--text-faint);
+    border-radius: 6px;
+    color: var(--cream);
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    padding: 3px 8px;
+    width: 72px;
+    text-align: center;
+  }
+
+  .task-qty-input:focus { outline: none; border-color: var(--jade); }
+
+  .task-edit-btn {
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    padding: 3px 6px;
+    font-size: 13px;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.15s, background 0.15s;
+    line-height: 1;
+  }
+
+  .task-item:hover .task-edit-btn { opacity: 1; }
+  .task-edit-btn:hover { background: var(--bg-hover); border-color: var(--border); }
+  .task-item.completed .task-edit-btn { opacity: 0.4; }
+  .task-item.completed:hover .task-edit-btn { opacity: 0.6; }
+
+  .log-btn {
+    background: var(--jade-glow);
+    border: 1px solid var(--border-accent);
+    color: var(--jade);
+    border-radius: 6px;
+    padding: 3px 10px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+
+  .log-btn:hover { background: rgba(52,224,122,0.25); }
+
+  /* ── GOALS ── */
+  .goal-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 14px;
+    transition: border-color 0.2s;
+  }
+
+  .goal-card:hover { border-color: rgba(255,255,255,0.12); }
+
+  .goal-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+
+  .goal-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .goal-info { flex: 1; }
+
+  .goal-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--cream);
+    margin-bottom: 2px;
+  }
+
+  .goal-desc {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+
+  .goal-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+
+  .goal-tag {
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 99px;
+    font-weight: 500;
+  }
+
+  .goal-stats {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+
+  .goal-stat {
+    flex: 1;
+    min-width: 60px;
+    max-width: 100%;
+    background: var(--bg-deep);
+    border-radius: var(--radius-sm);
+    padding: 8px 6px;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .goal-stat-val {
+    font-family: 'DM Mono', monospace;
+    font-size: 16px;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .goal-stat-lbl {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  .goal-progress-bar {
+    background: var(--bg-deep);
+    border-radius: 99px;
+    height: 8px;
+    overflow: hidden;
+    margin-bottom: 8px;
+  }
+
+  .goal-progress-fill {
+    height: 100%;
+    border-radius: 99px;
+    transition: width 0.6s ease;
+  }
+
+  .goal-progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--text-muted);
+    font-family: 'DM Mono', monospace;
+  }
+
+  .goal-linked {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .linked-task-chip {
+    background: var(--violet-glow);
+    border: 1px solid rgba(167,139,250,0.2);
+    color: var(--violet);
+    padding: 2px 8px;
+    border-radius: 99px;
+    font-size: 10px;
+  }
+
+  /* ── ACHIEVEMENTS ── */
+  .achievement-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  .achievement-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    text-align: center;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .achievement-card.unlocked {
+    border-color: rgba(245,166,35,0.3);
+  }
+
+  .achievement-card.unlocked::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(245,166,35,0.08) 0%, transparent 70%);
+  }
+
+  .achievement-card.locked { opacity: 0.4; }
+
+  .achievement-emoji { font-size: 32px; margin-bottom: 8px; display: block; }
+
+  .achievement-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--cream);
+    margin-bottom: 4px;
+  }
+
+  .achievement-desc {
+    font-size: 11px;
+    color: var(--text-muted);
+    line-height: 1.4;
+  }
+
+  .achievement-unlocked-label {
+    font-size: 10px;
+    color: var(--amber);
+    margin-top: 6px;
+    display: block;
+  }
+
+  /* ── FOREST LEGEND ── */
+  .forest-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    padding: 10px 14px;
+    background: rgba(0,0,0,0.2);
+    border-top: 1px solid var(--border);
+    border-radius: 0 0 var(--radius) var(--radius);
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+  .legend-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .legend-plant { font-size: 13px; }
+
+  /* fix goal cards overflowing on mobile */
+  .goal-card { overflow: hidden; word-break: break-word; }
+  .goal-stats { flex-wrap: wrap; }
+  .goal-stat { min-width: 60px; }
+  .grove-grid {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 20px;
+  }
+
+  .plot-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+
+  .plot-card:hover { border-color: rgba(255,255,255,0.1); background: var(--bg-hover); }
+
+  .plot-plant {
+    font-size: 32px;
+    width: 52px; text-align: center;
+    flex-shrink: 0;
+  }
+
+  .plot-info { flex: 1; }
+
+  .plot-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--cream);
+    margin-bottom: 2px;
+  }
+
+  .plot-stage {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+
+  .plot-bar-wrap {
+    background: var(--bg-deep);
+    border-radius: 99px;
+    height: 5px;
+    overflow: hidden;
+  }
+
+  .plot-bar {
+    height: 100%;
+    border-radius: 99px;
+    transition: width 0.6s ease;
+  }
+
+  .plot-level {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--text-muted);
+    flex-shrink: 0;
+  }
+
+  /* ── BUTTONS ── */
+  .btn {
+    padding: 8px 16px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 600;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    transition: all 0.18s;
+    border: none;
+  }
+
+  .btn-jade {
+    background: var(--jade);
+    color: #060c12;
+  }
+
+  .btn-jade:hover { background: #4df08f; transform: translateY(-1px); }
+
+  .btn-ghost {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+  }
+
+  .btn-ghost:hover { background: var(--bg-hover); color: var(--cream); }
+
+  /* ── MODALS ── */
+  .modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(6,12,18,0.85);
+    z-index: 100;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+  }
+
+  .modal-overlay.open {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .modal {
+    background: var(--bg-card);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 18px;
+    padding: 28px 30px;
+    width: 480px;
+    max-width: 90vw;
+    transform: scale(0.95);
+    transition: transform 0.25s;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+
+  .modal-overlay.open .modal { transform: scale(1); }
+
+  .modal-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 6px;
+  }
+
+  .modal-subtitle {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+  }
+
+  .modal-input {
+    width: 100%;
+    background: var(--bg-deep);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    transition: border-color 0.18s;
+  }
+
+  .modal-input:focus { outline: none; border-color: var(--jade); }
+
+  .modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  /* ── TOAST ── */
+  .toast-container {
+    position: fixed;
+    bottom: 24px; right: 24px;
+    z-index: 200;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .toast {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--cream);
+    animation: toastIn 0.3s ease forwards;
+    min-width: 260px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+  }
+
+  .toast.xp { border-left: 3px solid var(--amber); }
+  .toast.complete { border-left: 3px solid var(--jade); }
+  .toast.achieve { border-left: 3px solid var(--violet); }
+
+  @keyframes toastIn {
+    from { opacity: 0; transform: translateX(20px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  /* ── MISC ── */
+  .section-gap { margin-bottom: 24px; }
+
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 20px 0;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-muted);
+    font-size: 14px;
+  }
+
+  .empty-state-icon { font-size: 36px; margin-bottom: 10px; }
+
+  .chip {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 99px;
+    font-size: 11px;
+    font-weight: 500;
+  }
+
+  .chip-jade { background: var(--jade-glow); color: var(--jade); border: 1px solid rgba(52,224,122,0.2); }
+  .chip-amber { background: var(--amber-glow); color: var(--amber); border: 1px solid rgba(245,166,35,0.2); }
+  .chip-violet { background: var(--violet-glow); color: var(--violet); border: 1px solid rgba(167,139,250,0.2); }
+  .chip-coral { background: rgba(255,124,110,0.12); color: var(--coral); border: 1px solid rgba(255,124,110,0.2); }
+  .chip-sky { background: rgba(56,189,248,0.1); color: var(--sky); border: 1px solid rgba(56,189,248,0.2); }
+
+  .progress-ring-wrap { display: flex; align-items: center; justify-content: center; }
+
+  .daily-summary {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .calendar-strip {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 20px;
+  }
+
+  .cal-day {
+    flex: 1;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 8px 4px;
+    text-align: center;
+    font-size: 11px;
+  }
+
+  .cal-day.today {
+    border-color: var(--jade-dim);
+    background: var(--jade-glow);
+  }
+
+  .cal-day.done { opacity: 0.6; }
+
+  .cal-day-name { color: var(--text-faint); margin-bottom: 4px; }
+  .cal-day-num { font-weight: 600; color: var(--cream); font-size: 13px; margin-bottom: 4px; }
+  .cal-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--jade); margin: 0 auto; opacity: 0; }
+  .cal-day.done .cal-dot { opacity: 1; }
+
+  .level-banner {
+    background: linear-gradient(135deg, rgba(52,224,122,0.08), rgba(167,139,250,0.08));
+    border: 1px solid rgba(52,224,122,0.15);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .level-badge {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--jade-dim), var(--jade));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Mono', monospace;
+    font-weight: 700;
+    font-size: 18px;
+    color: #060c12;
+    flex-shrink: 0;
+  }
+
+  .level-info { flex: 1; }
+  .level-title { font-size: 14px; font-weight: 600; color: var(--cream); }
+  .level-next { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+  .mood-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .mood-btn {
+    flex: 1;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 4px;
+    text-align: center;
+    cursor: pointer;
+    font-size: 20px;
+    transition: all 0.18s;
+    line-height: 1;
+  }
+
+  .mood-btn:hover { background: var(--bg-hover); transform: scale(1.05); }
+  .mood-btn.selected { border-color: var(--jade); background: var(--jade-glow); }
+
+  .mood-label { font-size: 9px; color: var(--text-muted); margin-top: 4px; }
+
+  .scrollable { overflow-x: auto; }
+
+  /* ── BOTTOM NAV ── */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: var(--bg-mid);
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    z-index: 50;
+    height: 56px;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .bottom-nav-item {
+    width: 20%;
+    height: 56px;
+    display: flex;
+    flex-direction: row;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border-radius: 10px;
+    position: relative;
+    transition: background 0.15s;
+  }
+  .bottom-nav-item:active { opacity: 0.7; }
+  .bottom-nav-item.active { background: rgba(52,224,122,0.15); }
+  .bottom-nav-icon {
+    font-size: 24px;
+    line-height: 1;
+    display: block;
+    opacity: 0.45;
+  }
+  .bottom-nav-item.active .bottom-nav-icon { opacity: 1; }
+  .bottom-nav-label { display: none; }
+  .bottom-nav-pip {
+    position: absolute;
+    top: 8px; right: 8px;
+    background: var(--coral);
+    color: #fff;
+    border-radius: 99px;
+    font-size: 8px;
+    font-weight: 700;
+    padding: 1px 4px;
+    min-width: 14px;
+    text-align: center;
+    line-height: 1.5;
+  }
+
+  /* responsive */
+  @media (max-width: 900px) {
+    .app { grid-template-columns: 1fr; overflow: hidden; width: 100vw; max-width: 100vw; }
+    .sidebar { display: none; }
+    .main { padding: 16px 14px 68px; overflow-x: hidden; max-width: 100vw; width: 100%; }
+    .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    .achievement-grid { grid-template-columns: repeat(2, 1fr); }
+    .grove-grid { grid-template-columns: 1fr; }
+    .goal-card { max-width: 100%; }
+    .page-header { flex-wrap: wrap; gap: 10px; }
+    .page-header .btn { flex-shrink: 0; }
+  }
+  @media (min-width: 901px) {
+    .bottom-nav { display: none; }
+  }
+</style>
+
+<!-- ══ FIREBASE SDK ══ -->
+<script type="module">
+import { initializeApp }                          from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
+import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged }
+                                                   from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
+import { getFirestore, doc, getDoc, setDoc }       from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
+
+// ─────────────────────────────────────────────
+//  🔧 PASTE YOUR FIREBASE CONFIG HERE
+//  (from Firebase Console → Project Settings → Your apps → SDK setup)
+// ─────────────────────────────────────────────
+const firebaseConfig = {
+  apiKey:            "AIzaSyDI0mOurcgjKRv0ce4PCZsHfSkYr-P-ODw",
+  authDomain:        "green-grove-5a425.firebaseapp.com",
+  projectId:         "green-grove-5a425",
+  storageBucket:     "green-grove-5a425.firebasestorage.app",
+  messagingSenderId: "1044494943430",
+  appId:             "1:1044494943430:web:40de1a6332786d77a903c7",
+  measurementId:     "G-79J79NCG2P"
+};
+// ─────────────────────────────────────────────
+
+const fbApp  = initializeApp(firebaseConfig);
+const auth   = getAuth(fbApp);
+const db     = getFirestore(fbApp);
+
+const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+
+// Expose to main script via window
+window._fb = { auth, db, GoogleAuthProvider, signInWithPopup, signInWithRedirect, signOut, doc, getDoc, setDoc };
+
+// Handle redirect result first (fires after mobile redirect sign-in returns)
+getRedirectResult(auth).then(result => {
+  // result is null if no redirect just happened — that's fine, onAuthStateChanged handles it
+}).catch(e => {
+  if (e.code !== 'auth/cancelled-popup-request') showAuthError(e.message);
+});
+
+onAuthStateChanged(auth, async user => {
+  if (user) {
+    window._fbUser = user;
+    document.getElementById('authScreen').style.display = 'none';
+    document.getElementById('mainApp').style.display    = '';
+    await window._fbLoadState(user.uid);
+    window._bootApp();
+  } else {
+    window._fbUser = null;
+    document.getElementById('authScreen').style.display = '';
+    document.getElementById('mainApp').style.display    = 'none';
+  }
+});
+
+window._fbSignIn = async () => {
+  const provider = new GoogleAuthProvider();
+  try {
+    if (isMobile) {
+      // Redirect works reliably on all mobile browsers
+      await signInWithRedirect(auth, provider);
+    } else {
+      await signInWithPopup(auth, provider);
+    }
+  } catch(e) {
+    if (e.code !== 'auth/cancelled-popup-request') showAuthError(e.message);
+  }
+};
+
+window._fbSignOut = async () => {
+  await signOut(auth);
+};
+
+window._fbSaveState = async (uid, stateObj) => {
+  try {
+    const toSave = { ...stateObj, categoriesDone: Array.from(stateObj.categoriesDone instanceof Set ? stateObj.categoriesDone : []) };
+    await setDoc(doc(db, 'users', uid), { state: JSON.stringify(toSave) });
+  } catch(e) { console.error('Save error:', e); }
+};
+
+window._fbLoadState = async (uid) => {
+  try {
+    const snap = await getDoc(doc(db, 'users', uid));
+    if (snap.exists()) {
+      window._fbCloudState = JSON.parse(snap.data().state);
+    }
+  } catch(e) { console.error('Load error:', e); }
+};
+
+function showAuthError(msg) {
+  const el = document.getElementById('authError');
+  if (el) { el.textContent = msg; el.style.display = 'block'; }
+}
+</script>
+</head>
+<body>
+
+<!-- ══ AUTH SCREEN ══ -->
+<div id="authScreen" style="
+  position:fixed;inset:0;z-index:999;
+  background:var(--bg-deep);
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:20px;padding:32px;
+">
+  <!-- Stars -->
+  <div style="position:absolute;inset:0;pointer-events:none;overflow:hidden">
+    <div style="position:absolute;width:2px;height:2px;background:white;opacity:0.4;top:12%;left:18%"></div>
+    <div style="position:absolute;width:1px;height:1px;background:white;opacity:0.3;top:28%;left:72%"></div>
+    <div style="position:absolute;width:2px;height:2px;background:white;opacity:0.5;top:8%;left:55%"></div>
+    <div style="position:absolute;width:1px;height:1px;background:white;opacity:0.4;top:65%;left:30%"></div>
+    <div style="position:absolute;width:2px;height:2px;background:white;opacity:0.3;top:80%;left:80%"></div>
+    <div style="position:absolute;width:1px;height:1px;background:white;opacity:0.5;top:45%;left:90%"></div>
+  </div>
+
+  <div style="text-align:center;position:relative">
+    <div style="font-size:64px;margin-bottom:8px">🌿</div>
+    <div style="font-family:'Playfair Display',serif;font-size:36px;font-weight:700;color:var(--cream);letter-spacing:1px">Green Grove</div>
+    <div style="font-size:14px;color:var(--text-muted);margin-top:8px">Cultivate your future, one day at a time.</div>
+  </div>
+
+  <div style="
+    background:var(--bg-card);border:1px solid var(--border);
+    border-radius:18px;padding:32px 28px;width:100%;max-width:380px;
+    text-align:center;position:relative
+  ">
+    <div style="font-size:18px;font-weight:600;color:var(--cream);margin-bottom:6px">Welcome back</div>
+    <div style="font-size:13px;color:var(--text-muted);margin-bottom:24px">Sign in to sync your grove across all your devices.</div>
+
+    <button onclick="this.textContent='Signing in…';this.disabled=true;window._fbSignIn && window._fbSignIn()" style="
+      display:flex;align-items:center;justify-content:center;gap:12px;
+      width:100%;padding:13px 20px;border-radius:10px;
+      background:white;color:#1f1f1f;border:none;
+      font-size:15px;font-weight:600;cursor:pointer;
+      font-family:'DM Sans',sans-serif;
+      transition:opacity 0.15s;
+    " onmouseover="this.style.opacity='0.9'" onmouseout="this.style.opacity='1'">
+      <svg width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.08 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.35-8.16 2.35-6.26 0-11.57-3.59-13.46-8.83l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/><path fill="none" d="M0 0h48v48H0z"/></svg>
+      Continue with Google
+    </button>
+
+    <div id="authError" style="display:none;margin-top:14px;font-size:12px;color:var(--coral);background:rgba(255,124,110,0.1);padding:8px 12px;border-radius:8px;text-align:left"></div>
+
+    <div style="margin-top:20px;font-size:11px;color:var(--text-faint);line-height:1.5">
+      Your grove data is saved securely to your Google account.<br>
+      No password needed.
+    </div>
+  </div>
+</div>
+
+<!-- ══ MAIN APP ══ -->
+<div id="mainApp" style="display:none">
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="logo">
+      <div class="logo-icon">🌿</div>
+      <div class="logo-text">Green Grove</div>
+    </div>
+
+    <div class="player-card">
+      <div class="player-avatar" onclick="openAvatarModal()" title="Change avatar" id="playerAvatar">🌱</div>
+      <div class="player-name" id="playerName">Seeker</div>
+      <div class="player-title" id="playerTitle">Seedling</div>
+      <div class="xp-bar-wrap">
+        <div class="xp-bar" id="xpBar" style="width:0%"></div>
+      </div>
+      <div class="xp-label">
+        <span id="xpCurrent">0 XP</span>
+        <span id="xpNext">Lv <span id="playerLevel">1</span></span>
+      </div>
+      <div class="streak-badge">🔥 <span id="streakCount">1</span> day streak</div>
+      <button onclick="window._fbSignOut && window._fbSignOut()" style="
+        margin-top:10px;width:100%;background:transparent;border:1px solid var(--border);
+        color:var(--text-faint);border-radius:6px;padding:5px;font-size:11px;cursor:pointer;
+        font-family:'DM Sans',sans-serif;transition:color 0.15s,border-color 0.15s
+      " onmouseover="this.style.color='var(--coral)';this.style.borderColor='rgba(255,124,110,0.4)'"
+         onmouseout="this.style.color='var(--text-faint)';this.style.borderColor='var(--border)'">
+        Sign out
+      </button>
+    </div>
+
+    <nav>
+      <div class="nav-section">Navigate</div>
+      <div class="nav-item active" onclick="showPage('dashboard')">
+        <span class="nav-icon">🏡</span> Dashboard
+      </div>
+      <div class="nav-item" onclick="showPage('quests')">
+        <span class="nav-icon">📋</span> Daily Quests
+        <span class="nav-badge" id="pendingBadge">0</span>
+      </div>
+      <div class="nav-item" onclick="showPage('goals')">
+        <span class="nav-icon">🎯</span> Expeditions
+      </div>
+      <div class="nav-item" onclick="showPage('grove')">
+        <span class="nav-icon">🌳</span> My Grove
+      </div>
+      <div class="nav-item" onclick="showPage('achievements')">
+        <span class="nav-icon">🏆</span> Trophies
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      Every seed becomes a forest.
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+
+    <!-- ══ DASHBOARD ══ -->
+    <div class="page active" id="page-dashboard">
+      <div class="page-header">
+        <div>
+          <div class="page-title" id="dashGreeting">Good morning 🌿</div>
+          <div class="page-subtitle" id="dashDate">Today's roots run deep.</div>
+        </div>
+        <button class="btn btn-jade" onclick="showPage('quests')">Today's Quests →</button>
+      </div>
+
+      <!-- Mood check-in -->
+      <div style="margin-bottom:20px">
+        <div style="font-size:12px;color:var(--text-muted);margin-bottom:8px;text-transform:uppercase;letter-spacing:1px;">How's your energy today?</div>
+        <div class="mood-row" id="moodRow">
+          <div class="mood-btn" onclick="selectMood(this,'🌩️','Stormy')" data-mood="stormy"><div>🌩️</div><div class="mood-label">Stormy</div></div>
+          <div class="mood-btn" onclick="selectMood(this,'🌧️','Rainy')" data-mood="rainy"><div>🌧️</div><div class="mood-label">Low</div></div>
+          <div class="mood-btn" onclick="selectMood(this,'⛅','Cloudy')" data-mood="cloudy"><div>⛅</div><div class="mood-label">Okay</div></div>
+          <div class="mood-btn" onclick="selectMood(this,'🌤️','Clearing')" data-mood="clearing"><div>🌤️</div><div class="mood-label">Good</div></div>
+          <div class="mood-btn" onclick="selectMood(this,'☀️','Sunny')" data-mood="sunny"><div>☀️</div><div class="mood-label">Great</div></div>
+          <div class="mood-btn" onclick="selectMood(this,'✨','Radiant')" data-mood="radiant"><div>✨</div><div class="mood-label">Radiant</div></div>
+        </div>
+      </div>
+
+      <!-- Calendar strip -->
+      <div class="calendar-strip" id="calendarStrip"></div>
+
+      <!-- Level banner -->
+      <div class="level-banner">
+        <div class="level-badge" id="levelBadgeNum">1</div>
+        <div class="level-info">
+          <div class="level-title" id="levelBannerTitle">Level 1 · Seedling</div>
+          <div class="level-next" id="levelBannerNext">42 XP to next level</div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-size:11px;color:var(--text-muted)">Grove Health</div>
+          <div style="font-size:20px;font-weight:600;color:var(--jade)" id="groveHealth">92%</div>
+        </div>
+      </div>
+
+      <!-- Stat grid -->
+      <div class="grid-4 section-gap">
+        <div class="stat-card">
+          <div class="stat-label">Today</div>
+          <div class="stat-value stat-accent" id="statToday">0/0</div>
+          <div class="stat-sub">tasks done</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Total XP</div>
+          <div class="stat-value stat-amber" id="statTotalXP">0</div>
+          <div class="stat-sub">experience</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Streak</div>
+          <div class="stat-value stat-coral" id="statStreak">1</div>
+          <div class="stat-sub">days in a row</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Goals</div>
+          <div class="stat-value stat-violet" id="statGoals">0%</div>
+          <div class="stat-sub">avg progress</div>
+        </div>
+      </div>
+
+      <!-- Forest visual -->
+      <div class="section-gap">
+        <div class="card-title" style="margin-bottom:10px;">Your Living Grove</div>
+        <div class="forest-wrap">
+          <div class="forest-container" id="forestContainer">
+            <svg class="forest-svg" viewBox="0 0 600 160" xmlns="http://www.w3.org/2000/svg" id="forestSVG"></svg>
+          </div>
+          <div class="forest-legend" id="forestLegend"></div>
+        </div>
+      </div>
+
+      <!-- Active expeditions below forest -->
+      <div class="section-gap">
+        <div class="card-title" style="margin-bottom:10px;">Active Expeditions</div>
+        <div id="dashGoalsList"></div>
+      </div>
+
+      <!-- Quick add habit -->
+      <div style="text-align:center;margin-top:8px">
+        <button class="btn btn-ghost" onclick="showPage('quests')">View all daily quests →</button>
+      </div>
+    </div>
+
+    <!-- ══ QUESTS ══ -->
+    <div class="page" id="page-quests">
+      <div class="page-header">
+        <div>
+          <div class="page-title">Daily Quests</div>
+          <div class="page-subtitle">Complete quests to water your grove and level up.</div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <div class="daily-summary">
+            <span id="questProgress" style="color:var(--jade);font-weight:600">0</span>/
+            <span id="questTotal">0</span> done
+          </div>
+          <button class="btn btn-jade" onclick="openAddTaskModal()">+ Add Quest</button>
+        </div>
+      </div>
+
+      <div id="taskList"></div>
+    </div>
+
+    <!-- ══ EXPEDITIONS (GOALS) ══ -->
+    <div class="page" id="page-goals">
+      <div class="page-header">
+        <div>
+          <div class="page-title">Expeditions</div>
+          <div class="page-subtitle">Long-term journeys powered by daily quests.</div>
+        </div>
+        <button class="btn btn-jade" onclick="openAddGoalModal()">+ New Expedition</button>
+      </div>
+      <div id="goalsList"></div>
+    </div>
+
+    <!-- ══ GROVE ══ -->
+    <div class="page" id="page-grove">
+      <div class="page-header">
+        <div>
+          <div class="page-title">My Grove</div>
+          <div class="page-subtitle">Each life area grows its own plant. Tend them all.</div>
+        </div>
+        <button class="btn btn-jade" onclick="openAddCategoryModal()">+ New Life Plot</button>
+      </div>
+      <div class="grove-grid">
+        <div>
+          <div class="card-title" style="margin-bottom:12px;">Life Plots</div>
+          <div id="plotsList"></div>
+        </div>
+        <div>
+          <div class="card-title" style="margin-bottom:12px;">Grove Stats</div>
+          <div class="forest-wrap" style="margin-bottom:14px">
+            <div class="forest-container">
+              <svg viewBox="0 0 600 160" xmlns="http://www.w3.org/2000/svg" id="groveSVG" style="width:100%;height:auto;position:relative;z-index:1"></svg>
+            </div>
+            <div class="forest-legend" id="groveLegend"></div>
+          </div>
+          <div class="card" style="margin-bottom:12px">
+            <div style="text-align:center;padding:10px 0">
+              <div style="font-size:48px">🌿</div>
+              <div style="font-family:'Playfair Display',serif;font-size:22px;color:var(--cream);margin:8px 0">Living Grove</div>
+              <div style="font-size:13px;color:var(--text-muted)">Health: <span style="color:var(--jade);font-weight:600" id="groveHealthBig">92%</span></div>
+            </div>
+            <div style="margin-top:12px">
+              <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-muted);margin-bottom:4px">
+                <span>Overall Progress</span><span id="groveOverallPct">0%</span>
+              </div>
+              <div class="goal-progress-bar">
+                <div class="goal-progress-fill" id="groveOverallBar" style="width:0%;background:linear-gradient(90deg,var(--jade-dim),var(--jade))"></div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title" style="margin-bottom:12px">Season Bonus</div>
+            <div style="font-size:13px;color:var(--text-muted);line-height:1.6">
+              🌸 <strong style="color:var(--cream)">Spring of Focus</strong><br>
+              Until June 21 — reading and learning quests award <span style="color:var(--amber);font-weight:600">+20% XP</span>.
+            </div>
+            <div style="margin-top:12px;font-size:11px;color:var(--text-faint)">Next: Summer of Strength (fitness bonus)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ ACHIEVEMENTS ══ -->
+    <div class="page" id="page-achievements">
+      <div class="page-header">
+        <div>
+          <div class="page-title">Trophies</div>
+          <div class="page-subtitle">Milestones earned on your journey.</div>
+        </div>
+        <div style="font-size:13px;color:var(--text-muted)">
+          Unlocked: <span style="color:var(--amber);font-weight:600" id="achieveCount">0</span>/<span id="achieveTotal">0</span>
+        </div>
+      </div>
+      <div class="achievement-grid" id="achievementGrid"></div>
+    </div>
+
+  </main>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav" id="bottomNav">
+  <div class="bottom-nav-item active" onclick="showPage('dashboard')" id="bnav-dashboard">
+    <span class="bottom-nav-icon">🏡</span>
+    <span class="bottom-nav-label">Home</span>
+  </div>
+  <div class="bottom-nav-item" onclick="showPage('quests')" id="bnav-quests">
+    <span class="bottom-nav-icon">📋</span>
+    <span class="bottom-nav-label">Quests</span>
+    <span class="bottom-nav-pip" id="bnavPip">0</span>
+  </div>
+  <div class="bottom-nav-item" onclick="showPage('goals')" id="bnav-goals">
+    <span class="bottom-nav-icon">🎯</span>
+    <span class="bottom-nav-label">Expeditions</span>
+  </div>
+  <div class="bottom-nav-item" onclick="showPage('grove')" id="bnav-grove">
+    <span class="bottom-nav-icon">🌳</span>
+    <span class="bottom-nav-label">Grove</span>
+  </div>
+  <div class="bottom-nav-item" onclick="showPage('achievements')" id="bnav-achievements">
+    <span class="bottom-nav-icon">🏆</span>
+    <span class="bottom-nav-label">Trophies</span>
+  </div>
+</nav>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toastContainer"></div>
+</div><!-- end .app -->
+</div><!-- end #mainApp -->
+
+<!-- MODALS -->
+
+<!-- Add Task Modal -->
+<div class="modal-overlay" id="addTaskModal">
+  <div class="modal">
+    <div class="modal-title">New Daily Quest</div>
+    <div class="modal-subtitle">Build a habit that feeds your long-term expeditions.</div>
+    <input class="modal-input" id="taskName" placeholder="Quest name (e.g. Read for 30 mins)">
+    <select class="modal-input" id="taskCategory">
+      <option value="">Select category...</option>
+    </select>
+    <select class="modal-input" id="taskGoalLink">
+      <option value="">Link to expedition (optional)...</option>
+    </select>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <input class="modal-input" id="taskUnit" placeholder="Unit (e.g. pages, minutes, $)" style="margin-bottom:0">
+      <input class="modal-input" id="taskXP" type="number" placeholder="XP reward (5–50)" min="5" max="50" style="margin-bottom:0">
+    </div>
+    <div style="margin-top:10px;font-size:12px;color:var(--text-muted)">
+      Setting a unit lets you log quantities that count toward your expedition.
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('addTaskModal')">Cancel</button>
+      <button class="btn btn-jade" onclick="addTask()">Plant Quest 🌱</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Goal Modal -->
+<div class="modal-overlay" id="addGoalModal">
+  <div class="modal">
+    <div class="modal-title">New Expedition</div>
+    <div class="modal-subtitle">A long-term goal powered by daily consistency.</div>
+    <input class="modal-input" id="goalName" placeholder="Expedition name (e.g. Read 24 Books This Year)">
+    <input class="modal-input" id="goalDesc" placeholder="Why does this matter to you?">
+    <select class="modal-input" id="goalCategory">
+      <option value="">Select category...</option>
+    </select>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <input class="modal-input" id="goalTarget" type="number" placeholder="Target number" style="margin-bottom:0">
+      <input class="modal-input" id="goalUnit" placeholder="Unit (books, $, km...)" style="margin-bottom:0">
+    </div>
+    <div style="margin-top:10px;font-size:12px;color:var(--text-muted)">
+      Tip: Link daily quests to this expedition to auto-track progress.
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('addGoalModal')">Cancel</button>
+      <button class="btn btn-jade" onclick="addGoal()">Begin Expedition 🎯</button>
+    </div>
+  </div>
+</div>
+
+<!-- Avatar Modal -->
+<div class="modal-overlay" id="avatarModal">
+  <div class="modal">
+    <div class="modal-title">Customize Your Grove Spirit</div>
+    <div class="modal-subtitle">Choose your avatar and rename yourself.</div>
+    <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:16px" id="avatarGrid"></div>
+    <input class="modal-input" id="avatarName" placeholder="Your name" maxlength="20">
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('avatarModal')">Cancel</button>
+      <button class="btn btn-jade" onclick="saveAvatar()">Save 🌿</button>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Task Modal -->
+<div class="modal-overlay" id="editTaskModal">
+  <div class="modal">
+    <div class="modal-title">Edit Quest</div>
+    <div class="modal-subtitle">Fix the name, swap the category, or adjust the XP reward.</div>
+    <input type="hidden" id="editTaskId">
+    <div style="display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;margin-bottom:12px">
+      <input class="modal-input" id="editTaskIcon" placeholder="🌱" style="margin-bottom:0;font-size:22px;text-align:center;width:56px" maxlength="4">
+      <input class="modal-input" id="editTaskName" placeholder="Quest name" style="margin-bottom:0">
+    </div>
+    <select class="modal-input" id="editTaskCategory"></select>
+    <select class="modal-input" id="editTaskGoalLink">
+      <option value="">Link to expedition (optional)...</option>
+    </select>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div>
+        <div style="font-size:11px;color:var(--text-muted);margin-bottom:4px">Unit <span style="color:var(--text-faint)">(e.g. pages, km, $)</span></div>
+        <input class="modal-input" id="editTaskUnit" placeholder="Leave blank for simple checkbox" style="margin-bottom:0">
+      </div>
+      <div>
+        <div style="font-size:11px;color:var(--text-muted);margin-bottom:4px">XP reward</div>
+        <input class="modal-input" id="editTaskXP" type="number" min="5" max="50" style="margin-bottom:0">
+      </div>
+    </div>
+    <div class="modal-footer" style="justify-content:space-between;margin-top:20px">
+      <button class="btn" style="background:rgba(255,124,110,0.15);color:var(--coral);border:1px solid rgba(255,124,110,0.3)" onclick="deleteTask()">Delete</button>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-ghost" onclick="closeModal('editTaskModal')">Cancel</button>
+        <button class="btn btn-jade" onclick="saveEditTask()">Save Changes ✓</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Goal Modal -->
+<div class="modal-overlay" id="editGoalModal">
+  <div class="modal">
+    <div class="modal-title">Edit Expedition</div>
+    <div class="modal-subtitle">Fix typos or adjust your target as your journey evolves.</div>
+    <input type="hidden" id="editGoalId">
+    <input class="modal-input" id="editGoalName" placeholder="Expedition name">
+    <input class="modal-input" id="editGoalDesc" placeholder="Why does this matter to you?">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px">
+      <div>
+        <div style="font-size:11px;color:var(--text-muted);margin-bottom:4px">Category</div>
+        <select class="modal-input" id="editGoalCategory" style="margin-bottom:0"></select>
+      </div>
+      <div>
+        <div style="font-size:11px;color:var(--text-muted);margin-bottom:4px">Icon</div>
+        <input class="modal-input" id="editGoalIcon" placeholder="Emoji icon" style="margin-bottom:0;font-size:20px;text-align:center" maxlength="4">
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div>
+        <div style="font-size:11px;color:var(--text-muted);margin-bottom:4px">Target</div>
+        <input class="modal-input" id="editGoalTarget" type="number" placeholder="Target number" style="margin-bottom:0">
+      </div>
+      <div>
+        <div style="font-size:11px;color:var(--text-muted);margin-bottom:4px">Unit</div>
+        <input class="modal-input" id="editGoalUnit" placeholder="books, $, km..." style="margin-bottom:0">
+      </div>
+    </div>
+    <div style="margin-top:12px">
+      <div style="font-size:11px;color:var(--text-muted);margin-bottom:4px">Current progress (adjust if needed)</div>
+      <input class="modal-input" id="editGoalCurrent" type="number" placeholder="Current progress" style="margin-bottom:0">
+    </div>
+    <div class="modal-footer" style="justify-content:space-between">
+      <button class="btn" style="background:rgba(255,124,110,0.15);color:var(--coral);border:1px solid rgba(255,124,110,0.3)" onclick="deleteGoal()">Delete</button>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-ghost" onclick="closeModal('editGoalModal')">Cancel</button>
+        <button class="btn btn-jade" onclick="saveEditGoal()">Save Changes ✓</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Add Custom Category Modal -->
+<div class="modal-overlay" id="addCategoryModal">
+  <div class="modal">
+    <div class="modal-title">New Life Plot</div>
+    <div class="modal-subtitle">Create a custom category for your Green Grove. It will grow its own plant as you build habits around it.</div>
+    <input class="modal-input" id="catLabel" placeholder="Category name (e.g. Sleep, Career, Travel)">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:4px">
+      <div>
+        <div style="font-size:11px;color:var(--text-muted);margin-bottom:4px">Plant emoji 🌿</div>
+        <input class="modal-input" id="catPlant" placeholder="🪴" style="margin-bottom:0;font-size:22px;text-align:center" maxlength="4">
+      </div>
+      <div>
+        <div style="font-size:11px;color:var(--text-muted);margin-bottom:4px">Theme color</div>
+        <select class="modal-input" id="catColor" style="margin-bottom:0">
+          <option value="jade">🟢 Jade (green)</option>
+          <option value="sky">🔵 Sky (blue)</option>
+          <option value="amber">🟡 Amber (gold)</option>
+          <option value="violet">🟣 Violet (purple)</option>
+          <option value="coral">🔴 Coral (red)</option>
+          <option value="pink">🌸 Blossom (pink)</option>
+          <option value="teal">🩵 Teal</option>
+        </select>
+      </div>
+    </div>
+    <div style="margin-top:8px;font-size:11px;color:var(--text-muted)">
+      Growth stages will be: Seed → Sprout → Bloom → Ancient
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('addCategoryModal')">Cancel</button>
+      <button class="btn btn-jade" onclick="addCategory()">Plant this Plot 🌱</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━
+//   STATE
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+const AVATARS = ['🌱','🌿','🍃','🌲','🌳','🌴','🌵','🎋','🎍','🍀','🌺','🌸','🌻','🌼','🌷','🍁','🍂','🍄','🌾','🌈','🔮','⭐','🌙','☀️','🦋','🐝'];
+
+const LEVELS = [
+  {min:0, title:'Seedling', next:100},
+  {min:100, title:'Sprout', next:250},
+  {min:250, title:'Sapling', next:500},
+  {min:500, title:'Grove Keeper', next:900},
+  {min:900, title:'Root Weaver', next:1400},
+  {min:1400, title:'Branch Walker', next:2100},
+  {min:2100, title:'Forest Guide', next:3000},
+  {min:3000, title:'Ancient Tender', next:4500},
+  {min:4500, title:'Grove Sage', next:7000},
+  {min:7000, title:'Forest Elder', next:Infinity}
+];
+
+const BASE_CAT_META = {
+  reading: { label:'Reading & Learning', color:'var(--sky)', bg:'rgba(56,189,248,0.12)', dot:'#38bdf8', plant:'🌵', stages:['Seed','Sprout','Cactus','Ancient Cactus'], xpMult:1.2 },
+  finance: { label:'Finance', color:'var(--amber)', bg:'rgba(245,166,35,0.12)', dot:'#f5a623', plant:'🌻', stages:['Bulb','Stem','Sunflower','Golden Sunflower'], xpMult:1.0 },
+  fitness: { label:'Fitness & Health', color:'var(--jade)', bg:'rgba(52,224,122,0.12)', dot:'#34e07a', plant:'🌲', stages:['Sprout','Sapling','Pine','Ancient Pine'], xpMult:1.0 },
+  mindfulness: { label:'Mindfulness', color:'var(--violet)', bg:'rgba(167,139,250,0.12)', dot:'#a78bfa', plant:'🌸', stages:['Bud','Bloom','Blossom','Sacred Lotus'], xpMult:1.1 },
+  creativity: { label:'Creativity', color:'var(--coral)', bg:'rgba(255,124,110,0.12)', dot:'#ff7c6e', plant:'🌺', stages:['Seed','Petal','Flower','Wildfire'], xpMult:1.0 },
+  social: { label:'Connection', color:'var(--jade)', bg:'rgba(52,224,122,0.08)', dot:'#7ee8a2', plant:'🎋', stages:['Shoot','Stalk','Bamboo','Ancient Grove'], xpMult:1.0 }
+};
+
+const COLOR_PALETTES = {
+  jade:   { color:'var(--jade)',   bg:'rgba(52,224,122,0.12)',  dot:'#34e07a' },
+  sky:    { color:'var(--sky)',    bg:'rgba(56,189,248,0.12)',  dot:'#38bdf8' },
+  amber:  { color:'var(--amber)',  bg:'rgba(245,166,35,0.12)',  dot:'#f5a623' },
+  violet: { color:'var(--violet)', bg:'rgba(167,139,250,0.12)',dot:'#a78bfa' },
+  coral:  { color:'var(--coral)',  bg:'rgba(255,124,110,0.12)',dot:'#ff7c6e' },
+  pink:   { color:'#f472b6',       bg:'rgba(244,114,182,0.12)',dot:'#f472b6' },
+  teal:   { color:'#2dd4bf',       bg:'rgba(45,212,191,0.12)', dot:'#2dd4bf' }
+};
+
+function getCatMeta() {
+  const custom = state.customCategories || {};
+  return { ...BASE_CAT_META, ...custom };
+}
+const CAT_META = new Proxy({}, { get(_, k) { return getCatMeta()[k]; } });
+
+const DEFAULT_GOALS = [
+  { id:'g1', name:'Read 24 Books This Year', desc:'One book every two weeks — a life of stories.', category:'reading', target:24, unit:'books', current:3, icon:'📚', dailyLinked:['t1'] },
+  { id:'g2', name:'Save $5,000 Emergency Fund', desc:'Three months of financial breathing room.', category:'finance', target:5000, unit:'$', current:1240, icon:'🏦', dailyLinked:['t3'] },
+  { id:'g3', name:'Run a Half Marathon', desc:'21.1 km — one step further every day.', category:'fitness', target:100, unit:'km logged', current:34, icon:'🏃', dailyLinked:['t5'] },
+  { id:'g4', name:'100 Hours of Meditation', desc:'A quieter mind, one breath at a time.', category:'mindfulness', target:100, unit:'hours', current:18, icon:'🧘', dailyLinked:['t6'] },
+  { id:'g5', name:'Complete a Passion Project', desc:'Finish the creative work only you can make.', category:'creativity', target:50, unit:'sessions', current:11, icon:'🎨', dailyLinked:['t7'] },
+  { id:'g6', name:'Deepen 6 Key Relationships', desc:'Meaningful check-ins with people who matter.', category:'social', target:72, unit:'conversations', current:22, icon:'🤝', dailyLinked:['t8'] }
+];
+
+const DEFAULT_TASKS = [
+  { id:'t1', name:'Read for 30 minutes', category:'reading', unit:'pages', xp:20, completed:false, goalId:'g1', icon:'📖', logValue:0 },
+  { id:'t2', name:'Study or learn something new', category:'reading', unit:'minutes', xp:15, completed:false, goalId:null, icon:'🎓', logValue:0 },
+  { id:'t3', name:'Log daily savings', category:'finance', unit:'$', xp:25, completed:false, goalId:'g2', icon:'💰', logValue:0 },
+  { id:'t4', name:'Review budget & spending', category:'finance', unit:'minutes', xp:10, completed:false, goalId:null, icon:'📊', logValue:0 },
+  { id:'t5', name:'Run or walk outside', category:'fitness', unit:'km', xp:30, completed:false, goalId:'g3', icon:'🏃', logValue:0 },
+  { id:'t6', name:'Meditate', category:'mindfulness', unit:'minutes', xp:20, completed:false, goalId:'g4', icon:'🧘', logValue:0 },
+  { id:'t7', name:'Work on creative project', category:'creativity', unit:'minutes', xp:20, completed:false, goalId:'g5', icon:'🎨', logValue:0 },
+  { id:'t8', name:'Reach out to someone', category:'social', unit:'person', xp:15, completed:false, goalId:'g6', icon:'💬', logValue:0 },
+  { id:'t9', name:'Drink 8 glasses of water', category:'fitness', unit:'glasses', xp:10, completed:false, goalId:null, icon:'💧', logValue:0 },
+  { id:'t10', name:'Write in journal', category:'mindfulness', unit:'minutes', xp:15, completed:false, goalId:null, icon:'📓', logValue:0 }
+];
+
+const DEFAULT_ACHIEVEMENTS = [
+  { id:'a1', name:'First Seed', desc:'Complete your very first quest.', emoji:'🌱', unlocked:false, condition:'tasksCompleted', threshold:1 },
+  { id:'a2', name:'Sprout Keeper', desc:'Complete 10 quests total.', emoji:'🌿', unlocked:false, condition:'tasksCompleted', threshold:10 },
+  { id:'a3', name:'Forest Walker', desc:'Complete 50 quests total.', emoji:'🌲', unlocked:false, condition:'tasksCompleted', threshold:50 },
+  { id:'a4', name:'Three Day Grove', desc:'Keep a 3-day streak.', emoji:'🔥', unlocked:false, condition:'streak', threshold:3 },
+  { id:'a5', name:'Week of Roots', desc:'7-day streak — consistency is a superpower.', emoji:'⚡', unlocked:false, condition:'streak', threshold:7 },
+  { id:'a6', name:'Lunar Commitment', desc:'30-day streak. The forest bows to you.', emoji:'🌕', unlocked:false, condition:'streak', threshold:30 },
+  { id:'a7', name:'XP Acorn', desc:'Earn 100 XP.', emoji:'🏅', unlocked:false, condition:'totalXP', threshold:100 },
+  { id:'a8', name:'XP Sapling', desc:'Earn 500 XP.', emoji:'🥈', unlocked:false, condition:'totalXP', threshold:500 },
+  { id:'a9', name:'XP Grove', desc:'Earn 1000 XP.', emoji:'🥇', unlocked:false, condition:'totalXP', threshold:1000 },
+  { id:'a10', name:'Level Up!', desc:'Reach Level 2.', emoji:'⬆️', unlocked:false, condition:'level', threshold:2 },
+  { id:'a11', name:'Grove Keeper', desc:'Reach Level 4.', emoji:'🏛️', unlocked:false, condition:'level', threshold:4 },
+  { id:'a12', name:"Reader's Den", desc:'Log 10 books toward your reading goal.', emoji:'📚', unlocked:false, condition:'goalProgress', goalId:'g1', threshold:10 },
+  { id:'a13', name:'Nest Egg', desc:'Save $1000 toward your fund.', emoji:'💰', unlocked:false, condition:'goalProgress', goalId:'g2', threshold:1000 },
+  { id:'a14', name:'Iron Legs', desc:'Log 50km toward your running goal.', emoji:'🏃', unlocked:false, condition:'goalProgress', goalId:'g3', threshold:50 },
+  { id:'a15', name:'Still Water', desc:'Log 50 hours of meditation.', emoji:'🧘', unlocked:false, condition:'goalProgress', goalId:'g4', threshold:50 },
+  { id:'a16', name:'All Six Plots', desc:'Complete at least one quest in every category.', emoji:'🌈', unlocked:false, condition:'allCategories', threshold:1 },
+  { id:'a17', name:'Dawn Ritual', desc:'Check in your mood 7 times.', emoji:'🌅', unlocked:false, condition:'moodCheckins', threshold:7 },
+  { id:'a18', name:'Perfect Day', desc:'Complete every quest in a single day.', emoji:'✨', unlocked:false, condition:'perfectDay', threshold:1 }
+];
+
+function loadState() {
+  // First try cloud save (set by Firebase module before boot)
+  if (window._fbCloudState) return window._fbCloudState;
+  // Fall back to localStorage for offline / first-load
+  try {
+    const s = localStorage.getItem('grove_state');
+    if (s) return JSON.parse(s);
+  } catch(e) {}
+  return null;
+}
+
+function saveState() {
+  try {
+    const toSave = {
+      ...state,
+      categoriesDone: Array.from(state.categoriesDone instanceof Set ? state.categoriesDone : [])
+    };
+    // Always keep a local copy as backup
+    localStorage.setItem('grove_state', JSON.stringify(toSave));
+    // Save to Firebase cloud if signed in
+    if (window._fbUser && window._fb) {
+      window._fbSaveState(window._fbUser.uid, state);
+    }
+  } catch(e) {}
+}
+
+let state = {};
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━
+//   HELPERS
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+function getLevelInfo(xp) {
+  let lvl = 1;
+  for (let i = LEVELS.length - 1; i >= 0; i--) {
+    if (xp >= LEVELS[i].min) { lvl = i + 1; break; }
+  }
+  lvl = Math.min(lvl, LEVELS.length);
+  const info = LEVELS[lvl - 1];
+  const nextInfo = LEVELS[Math.min(lvl, LEVELS.length - 1)];
+  const prevMin = info.min;
+  const nextMin = nextInfo.next === Infinity ? info.min + 5000 : nextInfo.next;
+  const pct = nextInfo.next === Infinity ? 100 : Math.min(100, Math.round(((xp - prevMin) / (nextMin - prevMin)) * 100));
+  return { level: lvl, title: info.title, pct, nextXP: nextMin, remaining: Math.max(0, nextMin - xp) };
+}
+
+function getPlotStage(cat, points) {
+  const stages = CAT_META[cat]?.stages || ['Seed','Sprout','Bloom','Ancient'];
+  if (points < 5) return { stage: stages[0], pct: Math.min(100, points/5*100) };
+  if (points < 15) return { stage: stages[1], pct: Math.min(100, (points-5)/10*100) };
+  if (points < 40) return { stage: stages[2], pct: Math.min(100, (points-15)/25*100) };
+  return { stage: stages[3], pct: 100 };
+}
+
+function goalProgress(g) {
+  return g.target > 0 ? Math.min(100, Math.round((g.current / g.target) * 100)) : 0;
+}
+
+function catColor(cat) {
+  return CAT_META[cat]?.color || 'var(--jade)';
+}
+
+function catBg(cat) {
+  return CAT_META[cat]?.bg || 'var(--jade-glow)';
+}
+
+function catDot(cat) {
+  return CAT_META[cat]?.dot || '#34e07a';
+}
+
+function showToast(msg, type='xp') {
+  const tc = document.getElementById('toastContainer');
+  const t = document.createElement('div');
+  t.className = `toast ${type}`;
+  t.innerHTML = msg;
+  tc.appendChild(t);
+  setTimeout(() => t.remove(), 3500);
+}
+
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━
+//   NAVIGATION
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.querySelectorAll('.bottom-nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('page-'+name)?.classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n => {
+    if (n.getAttribute('onclick')?.includes(name)) n.classList.add('active');
+  });
+  const bnav = document.getElementById('bnav-'+name);
+  if (bnav) bnav.classList.add('active');
+  updatePip();
+  renderPage(name);
+}
+
+function updatePip() {
+  const pending = state.tasks.filter(t => !t.completed).length;
+  const pip = document.getElementById('bnavPip');
+  if (pip) {
+    pip.textContent = pending;
+    pip.style.display = pending > 0 ? 'block' : 'none';
+  }
+  const sideBadge = document.getElementById('pendingBadge');
+  if (sideBadge) sideBadge.textContent = pending;
+}
+
+function renderPage(name) {
+  if (name === 'dashboard') renderDashboard();
+  if (name === 'quests') renderTasks();
+  if (name === 'goals') renderGoals();
+  if (name === 'grove') renderGrove();
+  if (name === 'achievements') renderAchievements();
+}
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━
+//   RENDER PLAYER
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+function renderPlayer() {
+  const li = getLevelInfo(state.player.xp);
+  state.player.level = li.level;
+
+  document.getElementById('playerAvatar').textContent = state.player.avatar;
+  document.getElementById('playerName').textContent = state.player.name;
+  document.getElementById('playerTitle').textContent = li.title;
+  document.getElementById('xpBar').style.width = li.pct + '%';
+  document.getElementById('xpCurrent').textContent = state.player.xp + ' XP';
+  document.getElementById('playerLevel').textContent = li.level;
+  document.getElementById('streakCount').textContent = state.player.streak;
+
+  const done = state.tasks.filter(t => t.completed).length;
+  const total = state.tasks.length;
+  document.getElementById('pendingBadge').textContent = total - done;
+}
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━
+//   DASHBOARD
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+function renderDashboard() {
+  const now = new Date();
+  const hrs = now.getHours();
+  const greet = hrs < 12 ? 'Good morning' : hrs < 17 ? 'Good afternoon' : 'Good evening';
+  document.getElementById('dashGreeting').textContent = greet + ' ' + state.player.avatar;
+  document.getElementById('dashDate').textContent = now.toLocaleDateString('en-US', {weekday:'long', month:'long', day:'numeric'}) + ' — roots run deep.';
+
+  // Calendar strip
+  const strip = document.getElementById('calendarStrip');
+  strip.innerHTML = '';
+  const days = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date(); d.setDate(d.getDate() - i);
+    const isToday = i === 0;
+    const hasDone = i < state.player.streak && !isToday;
+    const el = document.createElement('div');
+    el.className = 'cal-day' + (isToday ? ' today' : '') + (hasDone ? ' done' : '');
+    el.innerHTML = `<div class="cal-day-name">${days[d.getDay()]}</div><div class="cal-day-num">${d.getDate()}</div><div class="cal-dot"></div>`;
+    strip.appendChild(el);
+  }
+
+  const li = getLevelInfo(state.player.xp);
+  document.getElementById('levelBadgeNum').textContent = li.level;
+  document.getElementById('levelBannerTitle').textContent = `Level ${li.level} · ${li.title}`;
+  document.getElementById('levelBannerNext').textContent = li.nextXP === Infinity ? 'Max Level Reached!' : `${li.remaining} XP to next level`;
+
+  const done = state.tasks.filter(t => t.completed).length;
+  const total = state.tasks.length;
+  document.getElementById('statToday').textContent = `${done}/${total}`;
+  document.getElementById('statTotalXP').textContent = state.player.totalXP;
+  document.getElementById('statStreak').textContent = state.player.streak;
+
+  const avgPct = state.goals.length ? Math.round(state.goals.reduce((a,g) => a + goalProgress(g), 0) / state.goals.length) : 0;
+  document.getElementById('statGoals').textContent = avgPct + '%';
+  const health = Math.min(100, Math.round((done / Math.max(1,total)) * 100 * 0.3 + avgPct * 0.5 + Math.min(state.player.streak, 30) / 30 * 100 * 0.2));
+  document.getElementById('groveHealth').textContent = health + '%';
+
+  renderForest();
+  renderDashGoals();
+}
+
+function renderForestLegend(legendElId, allMeta) {
+  const el = document.getElementById(legendElId);
+  if (!el) return;
+  el.innerHTML = Object.entries(allMeta).map(([cat, meta]) => {
+    const pts = state.plots[cat] || 0;
+    const lvl = Math.floor(pts / 10) + 1;
+    return `<div class="legend-item">
+      <span class="legend-dot" style="background:${meta.dot || '#34e07a'}"></span>
+      <span class="legend-plant">${meta.plant || '🌿'}</span>
+      <span>${meta.label}</span>
+      <span style="color:${meta.dot || '#34e07a'};font-weight:600;margin-left:2px">Lv${lvl}</span>
+    </div>`;
+  }).join('');
+}
+
+function renderForest() {
+  const svg = document.getElementById('forestSVG');
+  if (!svg) return;
+  const allMeta = getCatMeta();
+  renderForestInSVG(svg, allMeta);
+  renderForestLegend('forestLegend', allMeta);
+}
+
+function renderDashGoals() {
+  const el = document.getElementById('dashGoalsList');
+  const topGoals = state.goals.slice(0, 4);
+  el.innerHTML = topGoals.map(g => {
+    const pct = goalProgress(g);
+    const color = catColor(g.category);
+    return `<div style="margin-bottom:10px">
+      <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--cream);margin-bottom:4px">
+        <span>${g.icon} ${g.name}</span>
+        <span style="color:${color};font-family:'DM Mono',monospace;font-size:12px">${pct}%</span>
+      </div>
+      <div class="goal-progress-bar" style="height:5px">
+        <div class="goal-progress-fill" style="width:${pct}%;background:${color}"></div>
+      </div>
+      <div style="font-size:10px;color:var(--text-faint);margin-top:2px">${g.current} / ${g.target} ${g.unit}</div>
+    </div>`;
+  }).join('');
+}
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━
+//   TASKS
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+function renderTasks() {
+  const done = state.tasks.filter(t => t.completed).length;
+  document.getElementById('questProgress').textContent = done;
+  document.getElementById('questTotal').textContent = state.tasks.length;
+
+  const byCategory = {};
+  state.tasks.forEach(t => {
+    if (!byCategory[t.category]) byCategory[t.category] = [];
+    byCategory[t.category].push(t);
+  });
+
+  const el = document.getElementById('taskList');
+  el.innerHTML = '';
+
+  if (state.tasks.length === 0) {
+    el.innerHTML = `<div class="empty-state"><div class="empty-state-icon">🌱</div>No quests yet. Plant your first habit above!</div>`;
+    return;
+  }
+
+  Object.entries(byCategory).forEach(([cat, tasks]) => {
+    const meta = CAT_META[cat] || {};
+    const catDone = tasks.filter(t => t.completed).length;
+    const group = document.createElement('div');
+    group.className = 'task-group';
+    group.innerHTML = `<div class="task-group-header">
+      <div class="category-dot" style="background:${catDot(cat)}"></div>
+      <div class="task-group-name">${meta.label || cat}</div>
+      <div class="task-group-count">${catDone}/${tasks.length}</div>
+    </div>`;
+
+    tasks.forEach(task => {
+      const linkedGoal = task.goalId ? state.goals.find(g => g.id === task.goalId) : null;
+      const div = document.createElement('div');
+      div.className = 'task-item' + (task.completed ? ' completed' : '');
+
+      div.innerHTML = `
+        <div class="task-checkbox">${task.completed ? '✓' : ''}</div>
+        <div class="task-content">
+          <div class="task-name">${task.icon || ''} ${task.name}</div>
+          <div class="task-meta">
+            <span>${meta.label || cat}</span>
+            ${linkedGoal ? `<span class="task-link">→ ${linkedGoal.name.slice(0,22)}...</span>` : ''}
+          </div>
+          ${task.unit && !task.completed ? `<div class="task-qty-wrap">
+            <input class="task-qty-input" type="number" value="${task.logValue||0}" min="0" placeholder="0" id="qty-${task.id}" onclick="event.stopPropagation()">
+            <span class="task-qty-label">${task.unit}</span>
+            <button class="log-btn" onclick="event.stopPropagation();logQuantity('${task.id}')">Log & Complete</button>
+          </div>` : ''}
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-shrink:0">
+          <div class="task-xp">+${task.xp} XP</div>
+          <button onclick="event.stopPropagation();openEditTaskModal('${task.id}')" class="task-edit-btn" title="Edit quest">✏️</button>
+        </div>
+      `;
+
+      div.setAttribute('onclick', `handleTaskClick(event,'${task.id}',${!task.unit})`);
+
+      group.appendChild(div);
+    });
+
+    el.appendChild(group);
+  });
+}
+
+function handleTaskClick(e, id, canToggle) {
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'BUTTON') return;
+  if (canToggle) toggleTask(id);
+}
+
+function toggleTask(id) {
+  const t = state.tasks.find(t => t.id === id);
+  if (!t || t.completed) return;
+  t.completed = true;
+  t.logValue = 0;
+  refreshAfterComplete(t.id, t.xp, t.category, 0);
+}
+
+function logQuantity(id) {
+  const t = state.tasks.find(t => t.id === id);
+  if (!t || t.completed) return;
+  const inp = document.getElementById('qty-' + id);
+  const val = parseFloat(inp?.value) || 0;
+  t.logValue = val;
+  t.completed = true;
+
+  if (t.goalId && val > 0) {
+    const g = state.goals.find(g => g.id === t.goalId);
+    if (g) {
+      let contribution = val;
+      if (g.unit === 'books'  && t.unit === 'pages')   contribution = Math.round(val / 280);
+      if (g.unit === 'hours'  && t.unit === 'minutes')  contribution = val / 60;
+      g.current = Math.min(g.target, parseFloat((g.current + contribution).toFixed(2)));
+      showToast(`📊 +${val} ${t.unit} toward <strong>${g.name.slice(0,20)}…</strong>`, 'xp');
+    }
+  }
+
+  refreshAfterComplete(t.id, t.xp, t.category, val);
+}
+
+function refreshAfterComplete(taskId, amount, category, qty) {
+  // Always re-render the UI first so the checkmark appears immediately
+  renderTasks();
+  updatePip();
+
+  // Then update XP, plots, achievements, player bar
+  try {
+    const allMeta = getCatMeta();
+    const mult = allMeta[category]?.xpMult || 1;
+    const earned = Math.round(amount * mult);
+
+    state.player.xp += earned;
+    state.player.totalXP += earned;
+    state.tasksCompletedAll++;
+
+    if (!(state.categoriesDone instanceof Set)) state.categoriesDone = new Set();
+    state.categoriesDone.add(category);
+
+    if (!state.plots[category]) state.plots[category] = 0;
+    state.plots[category] += Math.max(1, Math.round(earned / 10));
+
+    checkAchievements();
+    renderPlayer();
+    saveState();
+
+    // Refresh dashboard stats in the background if it's currently visible
+    if (document.getElementById('page-dashboard')?.classList.contains('active')) {
+      renderDashboard();
+    }
+
+    showToast(
+      `<span style="color:var(--amber)">+${earned} XP</span>${mult > 1 ? ' <span style="color:var(--sky);font-size:10px">(×' + mult + ' season bonus!)</span>' : ''} · Quest complete!`,
+      'xp'
+    );
+  } catch(err) {
+    console.error('Error in refreshAfterComplete:', err);
+  }
+}
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━
+//   GOALS
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+function renderGoals() {
+  const el = document.getElementById('goalsList');
+
+  if (state.goals.length === 0) {
+    el.innerHTML = `<div class="empty-state"><div class="empty-state-icon">🎯</div>No expeditions yet. Start your first one above!</div>`;
+    return;
+  }
+
+  el.innerHTML = state.goals.map(g => {
+    const pct = goalProgress(g);
+    const color = catColor(g.category);
+    const meta = CAT_META[g.category] || {};
+    const linkedTasks = state.tasks.filter(t => t.goalId === g.id);
+    const daysLeft = g.target > 0 ? Math.ceil((g.target - g.current) / Math.max(0.01, g.current / Math.max(1, state.player.streak))) : 0;
+
+    return `<div class="goal-card">
+      <div class="goal-header">
+        <div class="goal-icon" style="background:${catBg(g.category)}">
+          <span style="font-size:22px">${g.icon}</span>
+        </div>
+        <div class="goal-info">
+          <div class="goal-name">${g.name}</div>
+          <div class="goal-desc">${g.desc}</div>
+          <div class="goal-tags">
+            <span class="goal-tag" style="background:${catBg(g.category)};color:${color}">${meta.label || g.category}</span>
+            ${pct >= 100 ? '<span class="goal-tag" style="background:rgba(52,224,122,0.15);color:var(--jade)">✓ Complete!</span>' : ''}
+          </div>
+        </div>
+        <div style="text-align:right;flex-shrink:0">
+          <div style="font-size:24px;font-weight:700;color:${color};font-family:DM Mono,monospace">${pct}%</div>
+          <div style="font-size:10px;color:var(--text-muted)">complete</div>
+          <button onclick="openEditGoalModal('${g.id}')" style="margin-top:6px;background:var(--bg-hover);border:1px solid var(--border);color:var(--text-muted);border-radius:6px;padding:3px 10px;font-size:11px;cursor:pointer;transition:all 0.15s" onmouseover="this.style.color='var(--cream)'" onmouseout="this.style.color='var(--text-muted)'">✏️ Edit</button>
+        </div>
+      </div>
+
+      <div class="goal-stats">
+        <div class="goal-stat">
+          <div class="goal-stat-val" style="color:${color}">${g.current}</div>
+          <div class="goal-stat-lbl">${g.unit} done</div>
+        </div>
+        <div class="goal-stat">
+          <div class="goal-stat-val">${g.target}</div>
+          <div class="goal-stat-lbl">${g.unit} target</div>
+        </div>
+        <div class="goal-stat">
+          <div class="goal-stat-val">${Math.max(0, g.target - g.current).toFixed(g.unit==='$'?0:1)}</div>
+          <div class="goal-stat-lbl">${g.unit} left</div>
+        </div>
+        <div class="goal-stat">
+          <div class="goal-stat-val">${linkedTasks.length}</div>
+          <div class="goal-stat-lbl">linked quests</div>
+        </div>
+      </div>
+
+      <div class="goal-progress-bar">
+        <div class="goal-progress-fill" style="width:${pct}%;background:linear-gradient(90deg,${color}88,${color})"></div>
+      </div>
+      <div class="goal-progress-label">
+        <span>${g.current} ${g.unit}</span>
+        <span>${g.target} ${g.unit}</span>
+      </div>
+
+      ${linkedTasks.length > 0 ? `<div class="goal-linked">
+        <span>⚡ Powered by:</span>
+        ${linkedTasks.map(t => `<span class="linked-task-chip">${t.icon} ${t.name}</span>`).join('')}
+      </div>` : `<div class="goal-linked">
+        <span style="color:var(--text-faint)">💡 Link daily quests to auto-track this expedition.</span>
+      </div>`}
+
+      ${pct > 0 && pct < 100 && state.player.streak > 1 ? `<div style="margin-top:10px;font-size:11px;color:var(--text-faint)">
+        At your current pace, you'll finish in ~${Math.max(1, Math.round((g.target - g.current) / Math.max(0.1, g.current / state.player.streak)))} days.
+      </div>` : ''}
+    </div>`;
+  }).join('');
+}
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━
+//   GROVE
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+function renderGrove() {
+  const el = document.getElementById('plotsList');
+  const allMeta = getCatMeta();
+  const cats = Object.keys(allMeta);
+  const totalPts = cats.reduce((a,c) => a + (state.plots[c]||0), 0);
+  const maxPts = Math.max(1, cats.length * 40);
+  const overall = Math.min(100, Math.round(totalPts / maxPts * 100));
+
+  const hbig = document.getElementById('groveHealthBig');
+  const opct = document.getElementById('groveOverallPct');
+  const obar = document.getElementById('groveOverallBar');
+  if (hbig) hbig.textContent = overall + '%';
+  if (opct) opct.textContent = overall + '%';
+  if (obar) obar.style.width = overall + '%';
+
+  // Render the forest SVG in the Grove page
+  const groveSVGEl = document.getElementById('groveSVG');
+  if (groveSVGEl) renderForestInSVG(groveSVGEl, allMeta);
+  renderForestLegend('groveLegend', allMeta);
+
+  el.innerHTML = cats.map(cat => {
+    const meta = allMeta[cat];
+    if (!meta) return '';
+    const pts = state.plots[cat] || 0;
+    const {stage, pct} = getPlotStage(cat, pts);
+    return `<div class="plot-card">
+      <div class="plot-plant">${meta.plant}</div>
+      <div class="plot-info">
+        <div class="plot-name">${meta.label}</div>
+        <div class="plot-stage">${stage} · ${pts} growth pts</div>
+        <div class="plot-bar-wrap">
+          <div class="plot-bar" style="width:${pct}%;background:${meta.color}"></div>
+        </div>
+      </div>
+      <div class="plot-level" style="color:${meta.color}">Lv ${Math.floor(pts/10)+1}</div>
+    </div>`;
+  }).join('');
+}
+
+function renderForestInSVG(svgEl, allMeta) {
+  const cats = Object.keys(allMeta);
+  const W = 600, H = 160;
+  const groundY = H - 10;
+  const spacing = W / (cats.length + 1);
+
+  let out = `
+  <defs>
+    <radialGradient id="skyGlow" cx="50%" cy="100%" r="60%">
+      <stop offset="0%" stop-color="#1a4a28" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#060e14" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="groundGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a3a20"/>
+      <stop offset="100%" stop-color="#0d2010"/>
+    </linearGradient>
+  </defs>
+  <rect width="${W}" height="${H}" fill="#060e14"/>
+  <rect width="${W}" height="${H}" fill="url(#skyGlow)"/>
+  <rect x="0" y="${groundY}" width="${W}" height="${H - groundY}" fill="url(#groundGrad)" rx="0"/>
+  <line x1="0" y1="${groundY}" x2="${W}" y2="${groundY}" stroke="rgba(52,224,122,0.2)" stroke-width="1.5"/>`;
+
+  cats.forEach((cat, i) => {
+    const meta = allMeta[cat] || {};
+    const pts = state.plots[cat] || 0;
+    const x = Math.round(spacing * (i + 1));
+
+    // Tree grows from pts=0 (small seedling) to pts=40 (full tree)
+    const growFactor = Math.min(1, pts / 30);
+    const trunkH = 28 + growFactor * 72;          // 28→100px trunk
+    const canopyR = 18 + growFactor * 30;          // 18→48px main canopy
+    const sideR   = 12 + growFactor * 18;          // 12→30px side clusters
+    const trunkW  = 3  + growFactor * 5;           // 3→8px trunk width
+    const col     = meta.dot || '#34e07a';
+    const trunkTop = groundY - trunkH;
+
+    // Shadow on ground
+    out += `<ellipse cx="${x}" cy="${groundY}" rx="${canopyR * 0.7}" ry="4" fill="rgba(0,0,0,0.3)"/>`;
+
+    // Trunk
+    out += `<line x1="${x}" y1="${groundY}" x2="${x}" y2="${trunkTop}"
+      stroke="#5a3a1a" stroke-width="${trunkW}" stroke-linecap="round"/>`;
+
+    // Root flares
+    if (pts >= 3) {
+      out += `<line x1="${x}" y1="${groundY}" x2="${x - 8}" y2="${groundY - 6}"
+        stroke="#5a3a1a" stroke-width="${trunkW * 0.6}" stroke-linecap="round" opacity="0.7"/>`;
+      out += `<line x1="${x}" y1="${groundY}" x2="${x + 8}" y2="${groundY - 6}"
+        stroke="#5a3a1a" stroke-width="${trunkW * 0.6}" stroke-linecap="round" opacity="0.7"/>`;
+    }
+
+    // Canopy — three overlapping circles
+    const canopyOpacity = 0.55 + growFactor * 0.35;
+    out += `<circle cx="${x - sideR * 0.65}" cy="${trunkTop + canopyR * 0.3}" r="${sideR}" fill="${col}" opacity="${(canopyOpacity * 0.8).toFixed(2)}"/>`;
+    out += `<circle cx="${x + sideR * 0.65}" cy="${trunkTop + canopyR * 0.3}" r="${sideR}" fill="${col}" opacity="${(canopyOpacity * 0.8).toFixed(2)}"/>`;
+    out += `<circle cx="${x}" cy="${trunkTop}" r="${canopyR}" fill="${col}" opacity="${canopyOpacity.toFixed(2)}"/>`;
+
+    // Inner highlight
+    out += `<circle cx="${x - canopyR * 0.2}" cy="${trunkTop - canopyR * 0.2}" r="${canopyR * 0.35}"
+      fill="white" opacity="${(0.04 + growFactor * 0.04).toFixed(2)}"/>`;
+
+    // Plant emoji on top
+    const emojiSize = Math.round(14 + growFactor * 10);
+    out += `<text x="${x}" y="${trunkTop - canopyR + 4}" text-anchor="middle"
+      font-size="${emojiSize}" dominant-baseline="auto">${meta.plant || '🌿'}</text>`;
+
+    // No inline labels — legend is rendered separately below the SVG
+
+    // Level dot
+    if (pts > 0) {
+      const lvl = Math.floor(pts / 10) + 1;
+      out += `<circle cx="${x + canopyR * 0.75}" cy="${trunkTop - canopyR * 0.6}" r="7" fill="${col}" opacity="0.9"/>`;
+      out += `<text x="${x + canopyR * 0.75}" y="${trunkTop - canopyR * 0.6 + 1}" text-anchor="middle"
+        dominant-baseline="middle" font-size="7" font-weight="bold" fill="#060e14"
+        font-family="DM Mono,monospace">${lvl}</text>`;
+    }
+  });
+
+  // Stars
+  const stars = [[42,18],[110,8],[200,22],[310,12],[420,20],[530,9],[560,28],[80,35],[460,38]];
+  stars.forEach(([sx, sy]) => {
+    out += `<circle cx="${sx}" cy="${sy}" r="1.2" fill="white" opacity="${(0.2 + Math.random()*0.35).toFixed(2)}"/>`;
+  });
+
+  // Fireflies
+  for (let f = 0; f < 7; f++) {
+    const fx = (40 + Math.random() * 520).toFixed(0);
+    const fy = (10 + Math.random() * (groundY - 20)).toFixed(0);
+    const dur = (2 + Math.random() * 2.5).toFixed(1);
+    const beg = (Math.random() * 3).toFixed(1);
+    out += `<circle cx="${fx}" cy="${fy}" r="1.8" fill="#f5a623" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0" dur="${dur}s" repeatCount="indefinite" begin="${beg}s"/>
+    </circle>`;
+  }
+
+  svgEl.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svgEl.innerHTML = out;
+}
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━
+//   ACHIEVEMENTS
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+function checkAchievements() {
+  const li = getLevelInfo(state.player.xp);
+  state.achievements.forEach(a => {
+    if (a.unlocked) return;
+    let unlock = false;
+    if (a.condition === 'tasksCompleted' && state.tasksCompletedAll >= a.threshold) unlock = true;
+    if (a.condition === 'streak' && state.player.streak >= a.threshold) unlock = true;
+    if (a.condition === 'totalXP' && state.player.totalXP >= a.threshold) unlock = true;
+    if (a.condition === 'level' && li.level >= a.threshold) unlock = true;
+    if (a.condition === 'moodCheckins' && state.player.moodCheckins >= a.threshold) unlock = true;
+    if (a.condition === 'perfectDay' && state.perfectDays >= a.threshold) unlock = true;
+    if (a.condition === 'allCategories' && state.categoriesDone.size >= 6) unlock = true;
+    if (a.condition === 'goalProgress') {
+      const g = state.goals.find(g => g.id === a.goalId);
+      if (g && g.current >= a.threshold) unlock = true;
+    }
+    if (unlock) {
+      a.unlocked = true;
+      a.unlockedDate = new Date().toLocaleDateString();
+      setTimeout(() => showToast(`🏆 Trophy unlocked: <strong>${a.name}</strong>`, 'achieve'), 800);
+    }
+  });
+}
+
+function renderAchievements() {
+  const unlocked = state.achievements.filter(a => a.unlocked).length;
+  document.getElementById('achieveCount').textContent = unlocked;
+  document.getElementById('achieveTotal').textContent = state.achievements.length;
+
+  const el = document.getElementById('achievementGrid');
+  el.innerHTML = state.achievements.map(a => `<div class="achievement-card ${a.unlocked ? 'unlocked' : 'locked'}">
+    <span class="achievement-emoji">${a.emoji}</span>
+    <div class="achievement-name">${a.name}</div>
+    <div class="achievement-desc">${a.desc}</div>
+    ${a.unlocked ? `<span class="achievement-unlocked-label">✓ ${a.unlockedDate || 'Unlocked'}</span>` : '<span style="font-size:10px;color:var(--text-faint);margin-top:6px;display:block">Locked</span>'}
+  </div>`).join('');
+}
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━
+//   ADD TASK
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+function buildCategoryOptions(selectId, selectedVal) {
+  const sel = document.getElementById(selectId);
+  if (!sel) return;
+  const allCats = getCatMeta();
+  sel.innerHTML = '<option value="">Select category...</option>';
+  Object.entries(allCats).forEach(([key, meta]) => {
+    const o = document.createElement('option');
+    o.value = key;
+    o.textContent = (meta.plant || '') + ' ' + meta.label;
+    if (key === selectedVal) o.selected = true;
+    sel.appendChild(o);
+  });
+}
+
+function openAddTaskModal() {
+  document.getElementById('taskName').value = '';
+  document.getElementById('taskUnit').value = '';
+  document.getElementById('taskXP').value = '15';
+  buildCategoryOptions('taskCategory', '');
+
+  const sel = document.getElementById('taskGoalLink');
+  sel.innerHTML = '<option value="">Link to expedition (optional)...</option>';
+  state.goals.forEach(g => {
+    const o = document.createElement('option');
+    o.value = g.id; o.textContent = g.icon + ' ' + g.name;
+    sel.appendChild(o);
+  });
+
+  openModal('addTaskModal');
+}
+
+function addTask() {
+  const name = document.getElementById('taskName').value.trim();
+  const cat = document.getElementById('taskCategory').value;
+  const unit = document.getElementById('taskUnit').value.trim();
+  const xp = parseInt(document.getElementById('taskXP').value) || 15;
+  const goalId = document.getElementById('taskGoalLink').value || null;
+
+  if (!name || !cat) { showToast('Please fill in quest name and category.', 'xp'); return; }
+
+  const icons = { reading:'📖', finance:'💰', fitness:'🏃', mindfulness:'🧘', creativity:'🎨', social:'💬' };
+  const task = {
+    id: 't' + Date.now(),
+    name, category:cat, unit:unit||null, xp: Math.min(50, Math.max(5, xp)),
+    completed: false, goalId, icon: icons[cat] || '✨', logValue: 0
+  };
+
+  state.tasks.push(task);
+  closeModal('addTaskModal');
+  saveState();
+  renderTasks();
+  renderPlayer();
+  showToast(`🌱 New quest planted: <strong>${name}</strong>`, 'complete');
+}
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━
+//   ADD GOAL
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+function openAddGoalModal() {
+  document.getElementById('goalName').value = '';
+  document.getElementById('goalDesc').value = '';
+  document.getElementById('goalTarget').value = '';
+  document.getElementById('goalUnit').value = '';
+  buildCategoryOptions('goalCategory', '');
+  openModal('addGoalModal');
+}
+
+function addGoal() {
+  const name = document.getElementById('goalName').value.trim();
+  const desc = document.getElementById('goalDesc').value.trim();
+  const cat = document.getElementById('goalCategory').value;
+  const target = parseFloat(document.getElementById('goalTarget').value) || 0;
+  const unit = document.getElementById('goalUnit').value.trim();
+
+  if (!name || !cat || !target) { showToast('Please fill in name, category, and target.', 'xp'); return; }
+
+  const icons = { reading:'📚', finance:'🏦', fitness:'🏃', mindfulness:'🧘', creativity:'🎨', social:'🤝' };
+  const goal = {
+    id: 'g' + Date.now(),
+    name, desc: desc || 'A meaningful expedition.', category:cat,
+    target, unit: unit || 'units', current: 0, icon: icons[cat] || '🎯', dailyLinked: []
+  };
+
+  state.goals.push(goal);
+  closeModal('addGoalModal');
+  saveState();
+  renderGoals();
+  showToast(`🎯 New expedition begun: <strong>${name}</strong>`, 'complete');
+}
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━
+//   EDIT / DELETE GOAL
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+function openEditGoalModal(id) {
+  const g = state.goals.find(g => g.id === id);
+  if (!g) return;
+  document.getElementById('editGoalId').value = id;
+  document.getElementById('editGoalName').value = g.name;
+  document.getElementById('editGoalDesc').value = g.desc;
+  document.getElementById('editGoalIcon').value = g.icon;
+  document.getElementById('editGoalTarget').value = g.target;
+  document.getElementById('editGoalUnit').value = g.unit;
+  document.getElementById('editGoalCurrent').value = g.current;
+  buildCategoryOptions('editGoalCategory', g.category);
+  openModal('editGoalModal');
+}
+
+function saveEditGoal() {
+  const id = document.getElementById('editGoalId').value;
+  const g = state.goals.find(g => g.id === id);
+  if (!g) return;
+  const name = document.getElementById('editGoalName').value.trim();
+  const desc = document.getElementById('editGoalDesc').value.trim();
+  const cat  = document.getElementById('editGoalCategory').value;
+  const icon = document.getElementById('editGoalIcon').value.trim();
+  const target  = parseFloat(document.getElementById('editGoalTarget').value) || g.target;
+  const unit    = document.getElementById('editGoalUnit').value.trim() || g.unit;
+  const current = parseFloat(document.getElementById('editGoalCurrent').value);
+
+  if (!name) { showToast('Expedition name cannot be empty.', 'xp'); return; }
+  g.name    = name;
+  g.desc    = desc || g.desc;
+  g.category = cat || g.category;
+  g.icon    = icon || g.icon;
+  g.target  = target;
+  g.unit    = unit;
+  g.current = isNaN(current) ? g.current : Math.max(0, current);
+
+  closeModal('editGoalModal');
+  saveState();
+  renderGoals();
+  renderDashboard();
+  showToast(`✏️ Expedition updated: <strong>${name}</strong>`, 'complete');
+}
+
+function deleteGoal() {
+  const id = document.getElementById('editGoalId').value;
+  const g = state.goals.find(g => g.id === id);
+  if (!g) return;
+  if (!confirm(`Delete "${g.name}"? This cannot be undone.`)) return;
+  state.goals = state.goals.filter(g => g.id !== id);
+  state.tasks.forEach(t => { if (t.goalId === id) t.goalId = null; });
+  closeModal('editGoalModal');
+  saveState();
+  renderGoals();
+  renderDashboard();
+  showToast(`🗑️ Expedition removed.`, 'xp');
+}
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━
+//   EDIT / DELETE TASK
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+function openEditTaskModal(id) {
+  const t = state.tasks.find(t => t.id === id);
+  if (!t) return;
+  document.getElementById('editTaskId').value = id;
+  document.getElementById('editTaskIcon').value = t.icon || '';
+  document.getElementById('editTaskName').value = t.name;
+  document.getElementById('editTaskUnit').value = t.unit || '';
+  document.getElementById('editTaskXP').value = t.xp;
+  buildCategoryOptions('editTaskCategory', t.category);
+
+  const sel = document.getElementById('editTaskGoalLink');
+  sel.innerHTML = '<option value="">Link to expedition (optional)...</option>';
+  state.goals.forEach(g => {
+    const o = document.createElement('option');
+    o.value = g.id;
+    o.textContent = g.icon + ' ' + g.name;
+    if (g.id === t.goalId) o.selected = true;
+    sel.appendChild(o);
+  });
+
+  openModal('editTaskModal');
+}
+
+function saveEditTask() {
+  const id = document.getElementById('editTaskId').value;
+  const t = state.tasks.find(t => t.id === id);
+  if (!t) return;
+
+  const name = document.getElementById('editTaskName').value.trim();
+  if (!name) { showToast('Quest name cannot be empty.', 'xp'); return; }
+
+  t.name     = name;
+  t.icon     = document.getElementById('editTaskIcon').value.trim() || t.icon;
+  t.category = document.getElementById('editTaskCategory').value || t.category;
+  t.unit     = document.getElementById('editTaskUnit').value.trim() || null;
+  t.xp       = Math.min(50, Math.max(5, parseInt(document.getElementById('editTaskXP').value) || t.xp));
+  t.goalId   = document.getElementById('editTaskGoalLink').value || null;
+
+  closeModal('editTaskModal');
+  saveState();
+  renderTasks();
+  showToast(`✏️ Quest updated: <strong>${name}</strong>`, 'complete');
+}
+
+function deleteTask() {
+  const id = document.getElementById('editTaskId').value;
+  const t = state.tasks.find(t => t.id === id);
+  if (!t) return;
+  if (!confirm(`Delete "${t.name}"? This cannot be undone.`)) return;
+  state.tasks = state.tasks.filter(t => t.id !== id);
+  closeModal('editTaskModal');
+  saveState();
+  renderTasks();
+  updatePip();
+  showToast('🗑️ Quest removed.', 'xp');
+}
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━
+//   CUSTOM CATEGORIES
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+function openAddCategoryModal() {
+  document.getElementById('catLabel').value = '';
+  document.getElementById('catPlant').value = '';
+  document.getElementById('catColor').value = 'jade';
+  openModal('addCategoryModal');
+}
+
+function addCategory() {
+  const label = document.getElementById('catLabel').value.trim();
+  const plant = document.getElementById('catPlant').value.trim() || '🪴';
+  const colorKey = document.getElementById('catColor').value;
+
+  if (!label) { showToast('Please enter a category name.', 'xp'); return; }
+
+  const palette = COLOR_PALETTES[colorKey] || COLOR_PALETTES.jade;
+  const key = 'custom_' + label.toLowerCase().replace(/\s+/g, '_').replace(/[^a-z0-9_]/g, '') + '_' + Date.now();
+
+  state.customCategories[key] = {
+    label,
+    color: palette.color,
+    bg: palette.bg,
+    dot: palette.dot,
+    plant,
+    stages: ['Seed', 'Sprout', 'Bloom', 'Ancient ' + label],
+    xpMult: 1.0,
+    custom: true
+  };
+
+  if (!state.plots[key]) state.plots[key] = 0;
+
+  closeModal('addCategoryModal');
+  saveState();
+  renderGrove();
+  showToast(`🌱 New life plot created: <strong>${label}</strong>`, 'complete');
+}
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━
+//   AVATAR
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+let selectedAvatar = null;
+
+function openAvatarModal() {
+  selectedAvatar = state.player.avatar;
+  document.getElementById('avatarName').value = state.player.name;
+
+  const grid = document.getElementById('avatarGrid');
+  grid.innerHTML = AVATARS.map(a => `<div onclick="pickAvatar(this,'${a}')" style="width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:24px;cursor:pointer;border:2px solid ${a===state.player.avatar?'var(--jade)':'var(--border)'};background:${a===state.player.avatar?'var(--jade-glow)':'var(--bg-deep)'};transition:all 0.15s" data-avatar="${a}">${a}</div>`).join('');
+
+  openModal('avatarModal');
+}
+
+function pickAvatar(el, a) {
+  selectedAvatar = a;
+  document.querySelectorAll('#avatarGrid div').forEach(d => {
+    d.style.border = '2px solid var(--border)';
+    d.style.background = 'var(--bg-deep)';
+  });
+  el.style.border = '2px solid var(--jade)';
+  el.style.background = 'var(--jade-glow)';
+}
+
+function saveAvatar() {
+  const name = document.getElementById('avatarName').value.trim();
+  if (selectedAvatar) state.player.avatar = selectedAvatar;
+  if (name) state.player.name = name;
+  closeModal('avatarModal');
+  saveState();
+  renderPlayer();
+  renderDashboard();
+}
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━
+//   MOOD
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+function selectMood(el, emoji, label) {
+  document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('selected'));
+  el.classList.add('selected');
+
+  if (!state.todayMoodSet) {
+    state.player.moodCheckins = (state.player.moodCheckins || 0) + 1;
+    state.todayMoodSet = true;
+    state.player.xp += 5;
+    state.player.totalXP += 5;
+    saveState();
+    showToast(`${emoji} Mood logged: ${label} · +5 XP`, 'xp');
+    checkAchievements();
+    renderPlayer();
+  }
+}
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━
+//   CLOSE ON OUTSIDE CLICK
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+document.querySelectorAll('.modal-overlay').forEach(o => {
+  o.addEventListener('click', e => { if (e.target === o) o.classList.remove('open'); });
+});
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━
+//   BOOT  (called by Firebase auth listener once user is confirmed)
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+window._bootApp = function() {
+  // Re-init state from cloud save or localStorage
+  state = loadState() || {
+    player: { name:'Seeker', avatar:'🌱', xp:0, totalXP:0, streak:1, level:1, moodCheckins:0 },
+    tasks: JSON.parse(JSON.stringify(DEFAULT_TASKS)),
+    goals: JSON.parse(JSON.stringify(DEFAULT_GOALS)),
+    achievements: JSON.parse(JSON.stringify(DEFAULT_ACHIEVEMENTS)),
+    plots: { reading:0, finance:0, fitness:0, mindfulness:0, creativity:0, social:0 },
+    customCategories: {},
+    tasksCompletedAll: 0,
+    categoriesDone: new Set(),
+    perfectDays: 0,
+    lastReset: new Date().toDateString(),
+    todayMoodSet: false
+  };
+
+  if (!state.customCategories) state.customCategories = {};
+
+  if (!(state.categoriesDone instanceof Set)) {
+    try { state.categoriesDone = new Set(Array.isArray(state.categoriesDone) ? state.categoriesDone : []); }
+    catch(e) { state.categoriesDone = new Set(); }
+  }
+
+  if (state.lastReset !== new Date().toDateString()) {
+    const allDone = state.tasks.every(t => t.completed);
+    if (allDone && state.tasks.length > 0) { state.perfectDays++; state.player.streak++; }
+    state.tasks = state.tasks.map(t => ({...t, completed:false, logValue:0}));
+    state.lastReset = new Date().toDateString();
+    state.todayMoodSet = false;
+  }
+
+  // Show user name from Google if not yet customised
+  if (state.player.name === 'Seeker' && window._fbUser?.displayName) {
+    state.player.name = window._fbUser.displayName.split(' ')[0];
+  }
+
+  renderPlayer();
+  renderDashboard();
+  checkAchievements();
+  updatePip();
+  showToast(`🌿 Welcome back, ${state.player.name}!`, 'complete');
+};
+</script>
+</body>
+</html>
