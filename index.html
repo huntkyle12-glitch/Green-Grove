@@ -1136,10 +1136,6 @@ import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRe
                                                    from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
 import { getFirestore, doc, getDoc, setDoc }       from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
 
-// ─────────────────────────────────────────────
-//  🔧 PASTE YOUR FIREBASE CONFIG HERE
-//  (from Firebase Console → Project Settings → Your apps → SDK setup)
-// ─────────────────────────────────────────────
 const firebaseConfig = {
   apiKey:            "AIzaSyDI0mOurcgjKRv0ce4PCZsHfSkYr-P-ODw",
   authDomain:        "green-grove-5a425.firebaseapp.com",
@@ -1149,49 +1145,90 @@ const firebaseConfig = {
   appId:             "1:1044494943430:web:40de1a6332786d77a903c7",
   measurementId:     "G-79J79NCG2P"
 };
-// ─────────────────────────────────────────────
 
-const fbApp  = initializeApp(firebaseConfig);
-const auth   = getAuth(fbApp);
-const db     = getFirestore(fbApp);
-
+const fbApp = initializeApp(firebaseConfig);
+const auth  = getAuth(fbApp);
+const db    = getFirestore(fbApp);
 const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
 
-// Expose to main script via window
 window._fb = { auth, db, GoogleAuthProvider, signInWithPopup, signInWithRedirect, signOut, doc, getDoc, setDoc };
 
-// Handle redirect result first (fires after mobile redirect sign-in returns)
-getRedirectResult(auth).then(result => {
-  // result is null if no redirect just happened — that's fine, onAuthStateChanged handles it
-}).catch(e => {
-  if (e.code !== 'auth/cancelled-popup-request') showAuthError(e.message);
-});
+function showLoading(msg) {
+  const el = document.getElementById('authLoading');
+  if (el) { el.textContent = msg; el.style.display = 'block'; }
+  const btn = document.getElementById('signInBtn');
+  if (btn) { btn.disabled = true; btn.textContent = msg; }
+}
 
-onAuthStateChanged(auth, async user => {
-  if (user) {
+function hideLoading() {
+  const el = document.getElementById('authLoading');
+  if (el) el.style.display = 'none';
+  const btn = document.getElementById('signInBtn');
+  if (btn) { btn.disabled = false; btn.innerHTML = '<svg width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.08 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.35-8.16 2.35-6.26 0-11.57-3.59-13.46-8.83l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg> Continue with Google'; }
+}
+
+function showAuthError(msg) {
+  const el = document.getElementById('authError');
+  if (el) { el.textContent = msg; el.style.display = 'block'; }
+  hideLoading();
+}
+
+async function bootUser(user) {
+  try {
     window._fbUser = user;
+    showLoading('Loading your grove…');
+    await window._fbLoadState(user.uid);
     document.getElementById('authScreen').style.display = 'none';
     document.getElementById('mainApp').style.display    = '';
-    await window._fbLoadState(user.uid);
     window._bootApp();
+  } catch(e) {
+    console.error('Boot error:', e);
+    showAuthError('Something went wrong loading your grove. Please try again.');
+  }
+}
+
+// Handle returning from a redirect sign-in — this MUST run before onAuthStateChanged
+// to avoid a flash of the login screen
+let handledRedirect = false;
+getRedirectResult(auth)
+  .then(result => {
+    if (result?.user) {
+      handledRedirect = true;
+      bootUser(result.user);
+    }
+  })
+  .catch(e => {
+    console.error('Redirect error:', e);
+    showAuthError(e.message);
+  });
+
+onAuthStateChanged(auth, async user => {
+  if (handledRedirect) return; // already handled by getRedirectResult
+  if (user) {
+    bootUser(user);
   } else {
     window._fbUser = null;
     document.getElementById('authScreen').style.display = '';
     document.getElementById('mainApp').style.display    = 'none';
+    hideLoading();
   }
 });
 
 window._fbSignIn = async () => {
+  showLoading('Connecting to Google…');
+  document.getElementById('authError').style.display = 'none';
   const provider = new GoogleAuthProvider();
   try {
     if (isMobile) {
-      // Redirect works reliably on all mobile browsers
       await signInWithRedirect(auth, provider);
+      // Page will reload — nothing after this runs on mobile
     } else {
-      await signInWithPopup(auth, provider);
+      const result = await signInWithPopup(auth, provider);
+      if (result?.user) bootUser(result.user);
     }
   } catch(e) {
-    if (e.code !== 'auth/cancelled-popup-request') showAuthError(e.message);
+    console.error('Sign-in error:', e);
+    showAuthError(e.message);
   }
 };
 
@@ -1209,16 +1246,9 @@ window._fbSaveState = async (uid, stateObj) => {
 window._fbLoadState = async (uid) => {
   try {
     const snap = await getDoc(doc(db, 'users', uid));
-    if (snap.exists()) {
-      window._fbCloudState = JSON.parse(snap.data().state);
-    }
+    if (snap.exists()) window._fbCloudState = JSON.parse(snap.data().state);
   } catch(e) { console.error('Load error:', e); }
 };
-
-function showAuthError(msg) {
-  const el = document.getElementById('authError');
-  if (el) { el.textContent = msg; el.style.display = 'block'; }
-}
 </script>
 </head>
 <body>
@@ -1254,7 +1284,7 @@ function showAuthError(msg) {
     <div style="font-size:18px;font-weight:600;color:var(--cream);margin-bottom:6px">Welcome back</div>
     <div style="font-size:13px;color:var(--text-muted);margin-bottom:24px">Sign in to sync your grove across all your devices.</div>
 
-    <button onclick="this.textContent='Signing in…';this.disabled=true;window._fbSignIn && window._fbSignIn()" style="
+    <button id="signInBtn" onclick="window._fbSignIn && window._fbSignIn()" style="
       display:flex;align-items:center;justify-content:center;gap:12px;
       width:100%;padding:13px 20px;border-radius:10px;
       background:white;color:#1f1f1f;border:none;
@@ -1262,9 +1292,11 @@ function showAuthError(msg) {
       font-family:'DM Sans',sans-serif;
       transition:opacity 0.15s;
     " onmouseover="this.style.opacity='0.9'" onmouseout="this.style.opacity='1'">
-      <svg width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.08 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.35-8.16 2.35-6.26 0-11.57-3.59-13.46-8.83l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/><path fill="none" d="M0 0h48v48H0z"/></svg>
+      <svg width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.08 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.35-8.16 2.35-6.26 0-11.57-3.59-13.46-8.83l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
       Continue with Google
     </button>
+
+    <div id="authLoading" style="display:none;margin-top:12px;font-size:13px;color:var(--jade);text-align:center">🌿 Loading your grove…</div>
 
     <div id="authError" style="display:none;margin-top:14px;font-size:12px;color:var(--coral);background:rgba(255,124,110,0.1);padding:8px 12px;border-radius:8px;text-align:left"></div>
 
